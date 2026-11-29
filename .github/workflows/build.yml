@@ -78,7 +78,7 @@ jobs:
       - name: Build Replay Mod for 26.3
         shell: bash
         working-directory: /tmp/rm
-        run: ./gradlew :26.3:bundleJar --no-daemon --stacktrace -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_16_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64 2>&1 | tee /tmp/build.log
+        run: ./gradlew :26.3:bundleJar --no-daemon --no-parallel --stacktrace -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_16_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64 2>&1 | tee /tmp/build.log
 
       - name: Show only the errors (copy this step's output if the build failed)
         if: failure()
