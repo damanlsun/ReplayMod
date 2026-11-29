@@ -43,13 +43,15 @@ jobs:
               repositories {
                   maven { url = uri("https://libraries.minecraft.net/") }
               }
-              configurations.all {
-                  // Mojang's special freetype build is not needed to compile the mod and cannot be found by the build
-                  exclude group: 'org.lwjgl', module: 'lwjgl-freetype'
-                  resolutionStrategy.eachDependency { d ->
-                      // other Mojang specific LWJGL builds: use the regular release with the same number
-                      if (d.requested.group == 'org.lwjgl' && d.requested.version != null && d.requested.version.contains('-mojang')) {
-                          d.useVersion(d.requested.version.substring(0, d.requested.version.indexOf('-mojang')))
+              if (path.startsWith(":26")) {
+                  configurations.all {
+                      // Mojang's special freetype build is not needed to compile the mod and cannot be found by the build
+                      exclude group: 'org.lwjgl', module: 'lwjgl-freetype'
+                      resolutionStrategy.eachDependency { d ->
+                          // other Mojang specific LWJGL builds: use the regular release with the same number
+                          if (d.requested.group == 'org.lwjgl' && d.requested.version != null && d.requested.version.contains('-mojang')) {
+                              d.useVersion(d.requested.version.substring(0, d.requested.version.indexOf('-mojang')))
+                          }
                       }
                   }
               }
