@@ -32,12 +32,15 @@ jobs:
 
       - name: Get the official Replay Mod 2.6.28 source and apply the patch
         run: |
-          cp replaymod-26.3-custom.patch /tmp/custom.patch
+          ls -la replaymod-26.3-custom*.patch
+          cp replaymod-26.3-custom-v5.patch /tmp/custom.patch
           git clone https://github.com/ReplayMod/ReplayMod /tmp/rm
           cd /tmp/rm
           git checkout 13ca34329be20fd3f3d2b2ccb4512c7d3f028871
           git submodule update --init --recursive
           git apply --verbose /tmp/custom.patch
+          echo "=== patch version check (must say 26.3-v5) ==="
+          grep -n 'BUILD = ' src/main/java/com/replaymod/recording/ext/ExtRecorder.java
           # Minecraft 26.2/26.3 need libraries that only Mojang's repository has
           sed -i '0,/    mavenLocal()/s||    mavenLocal()\n    maven("https://libraries.minecraft.net/")|' build.gradle.kts
           sed -n 38,46p build.gradle.kts
